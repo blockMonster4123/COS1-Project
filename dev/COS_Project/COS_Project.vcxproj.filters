@@ -24,12 +24,24 @@
     <ClCompile Include="PlayerSteve.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Weapons.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ArmorPieces.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="HostileMobs.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="PlayerSteve.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Weapons.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ArmorPieces.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

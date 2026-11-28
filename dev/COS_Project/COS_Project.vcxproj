@@ -139,13 +139,17 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="ArmorPieces.cpp" />
     <ClCompile Include="HostileMobs.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="PlayerSteve.cpp" />
+    <ClCompile Include="Weapons.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="ArmorPieces.h" />
     <ClInclude Include="HostileMobs.h" />
     <ClInclude Include="PlayerSteve.h" />
+    <ClInclude Include="Weapons.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
