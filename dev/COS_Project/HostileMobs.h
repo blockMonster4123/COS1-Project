@@ -10,6 +10,7 @@ public:
     double getHardZombieDamage() const;
     int getZombieHealth() const;
     int getLeaderZombieHealth() const;
+    int getBaseZombieArmorRating() const;
 
     // Skeleton variables for damage and health
     int getSkeletonEasyDamage() const;
@@ -33,6 +34,7 @@ private:
     double hardZombieDamage = 4.5;
     int zombieHealth = 20;
     int leaderZombieHealth;
+    int baseZombieArmorRating = 2;
 
     // Skeleton stats
     int skeletonEasyDamage;
