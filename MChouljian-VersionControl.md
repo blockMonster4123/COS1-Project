@@ -1,9 +1,7 @@
 # Instructions
 
 Update this document where indicated [look for the brackets!]. Replace text inside the brackets with your own information. For example: Course Name should be the name of this course, and not the generic words "Course Name".
-
 <br>
-
 ## COS155-L
 
 - **Michael Chouljian**
