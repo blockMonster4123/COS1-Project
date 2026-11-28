@@ -41,6 +41,10 @@ int HostileMobs::getLeaderZombieHealth() const {
 	return leaderZombieHealth;
 }
 
+int HostileMobs::getBaseZombieArmorRating() const {
+	return baseZombieArmorRating;
+}
+
 // Returning the skeleton damage and health for the different difficulties
 int HostileMobs::getSkeletonEasyDamage() const {
 	return skeletonEasyDamage;
