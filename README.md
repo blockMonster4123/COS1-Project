@@ -20,7 +20,7 @@ Each week I will summarize my milestone activity and progress by writing a stand
 
 ### Week 1
 
-Replace this paragraph with your stand up for this week. Use the prompts above to summarize your most recent milestone activity and work.
+Throughout the week, I've been working on creating the classes for the foundation of my project and started to make the main console of where the game will be played. Some obstacles I've encountered is figuring out how to do an attack cooldown for one of the enemies the user will face. I still haven't found a way to address the obstacle yet but I'm currently looking over past material I made in the months learning the language to see if there's a solution there and will take the time to research it. I've learned a new way to randomize the damage a enemy will do to the user when they attack them. I planned to continue improving the main file I will be using for the game, create a support items class for the user to use like a healing potion, and lastly to create the class to store the text colors while making an attempt at ASCII art.
 
 ### Week 2
 
