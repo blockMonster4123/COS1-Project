@@ -48,8 +48,7 @@ int main() {
             if (difficultyConfirmation != 'Y' && difficultyConfirmation != 'N') {
                 std::cout << "Please enter Y or N.\n";
             }
-        } while (difficultyConfirmation != 'Y' &&
-            difficultyConfirmation != 'N');
+        } while (difficultyConfirmation != 'Y' && difficultyConfirmation != 'N');
 
         if (difficultyConfirmation == 'Y') {
             break;
