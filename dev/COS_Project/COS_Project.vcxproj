@@ -141,7 +141,7 @@
   <ItemGroup>
     <ClCompile Include="ArmorPieces.cpp" />
     <ClCompile Include="HostileMobs.cpp" />
-    <ClCompile Include="main.cpp" />
+    <ClCompile Include="IntroductionText.cpp" />
     <ClCompile Include="PlayerSteve.cpp" />
     <ClCompile Include="Weapons.cpp" />
   </ItemGroup>
