@@ -1,7 +1,6 @@
-#include <iostream>
-#include <limits>
-#include <string>
 #include "IntroductionText.h"
+#include <iostream>
+#include <string>
 
 static std::string normalizeInput(const std::string& input) {
     std::string normalized;
@@ -65,11 +64,11 @@ int IntroductionText::run() {
         }
 
         if (difficultyChoice == 1) {
-            std::cout << "You chose Easy mode.";
+            std::cout << "You chose Easy mode. ";
         } else if (difficultyChoice == 2) {
-            std::cout << "You chose Normal mode.";
+            std::cout << "You chose Normal mode. ";
         } else {
-            std::cout << "You chose Hard mode.";
+            std::cout << "You chose Hard mode. ";
         }
 
         std::string confirmation;

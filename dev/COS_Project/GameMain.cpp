@@ -1,8 +1,16 @@
 #include "IntroductionText.h"
+#include "GameText.h"
 
 int main() {
-	IntroductionText introduction;
-	int difficulty = introduction.run();
+    IntroductionText introduction;
+    const int difficulty = introduction.run();
 
-	return 0;
+    if (difficulty == 0) {
+        return 0;
+    }
+
+    GameText game;
+    game.gameRun(difficulty);
+
+    return 0;
 }
