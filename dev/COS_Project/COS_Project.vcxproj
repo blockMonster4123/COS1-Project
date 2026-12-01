@@ -139,15 +139,15 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="ArmorPieces.cpp" />
+    <ClCompile Include="GameMain.cpp" />
     <ClCompile Include="HostileMobs.cpp" />
     <ClCompile Include="IntroductionText.cpp" />
     <ClCompile Include="PlayerSteve.cpp" />
-    <ClCompile Include="Weapons.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="ArmorPieces.h" />
     <ClInclude Include="HostileMobs.h" />
+    <ClInclude Include="IntroductionText.h" />
     <ClInclude Include="PlayerSteve.h" />
     <ClInclude Include="Weapons.h" />
   </ItemGroup>
