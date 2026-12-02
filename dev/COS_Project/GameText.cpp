@@ -32,5 +32,10 @@ void GameText::gameRun(int difficulty) {
     }
 
     std::cout << "\nYour adventure begins...\n";
-    std::cout << "What would you like to do?";
+    std::cout << "What would you like to do?\n";
+    std::cout << "1. Gather supplies" << std::endl;
+    std::cout << "2. Craft items" << std::endl;
+    std::cout << "3. Look in your inventory" << std::endl;
+    std::cout << "4. Find mobs to fight" << std::endl;
+    std::cout << "5. Exit the world" << std::endl;
 }
