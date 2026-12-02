@@ -140,6 +140,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="ArmorPieces.cpp" />
+    <ClCompile Include="FightText.cpp" />
     <ClCompile Include="GameMain.cpp" />
     <ClCompile Include="GameText.cpp" />
     <ClCompile Include="HostileMobs.cpp" />
@@ -148,6 +149,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="ArmorPieces.h" />
+    <ClInclude Include="FightText.h" />
     <ClInclude Include="GameText.h" />
     <ClInclude Include="HostileMobs.h" />
     <ClInclude Include="IntroductionText.h" />
