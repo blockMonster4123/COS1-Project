@@ -139,6 +139,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="ArmorPieces.cpp" />
     <ClCompile Include="GameMain.cpp" />
     <ClCompile Include="GameText.cpp" />
     <ClCompile Include="HostileMobs.cpp" />
