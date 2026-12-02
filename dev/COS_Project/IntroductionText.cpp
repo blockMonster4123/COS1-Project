@@ -1,4 +1,5 @@
 #include "IntroductionText.h"
+#include <cctype>
 #include <iostream>
 #include <string>
 
@@ -17,24 +18,6 @@ static std::string normalizeInput(const std::string& input) {
     return normalized;
 }
 
-static int parseDifficulty(const std::string& input) {
-    const std::string choice = normalizeInput(input);
-
-    if (choice == "1" || choice == "one" || choice == "won" || choice == "wun") {
-        return 1;
-    }
-
-    if (choice == "2" || choice == "two" || choice == "to" || choice == "too" || choice == "tu") {
-        return 2;
-    }
-
-    if (choice == "3" || choice == "three" || choice == "tree" || choice == "thre") {
-        return 3;
-    }
-
-    return 0;
-}
-
 int IntroductionText::run() {
     int difficultyChoice = 0;
     std::string input;
@@ -46,36 +29,54 @@ int IntroductionText::run() {
     while (true) {
         while (difficultyChoice == 0) {
             std::cout << "What difficulty would you like to play?\n";
-            std::cout << "1. Easy\n";
-            std::cout << "2. Normal\n";
-            std::cout << "3. Hard\n";
+
+            for (const DifficultyOption& difficulty : difficulties) {
+                std::cout << difficulty.number << ". "
+                    << difficulty.name << '\n';
+            }
+
             std::cout << "Choice: ";
 
             if (!std::getline(std::cin, input)) {
                 return 0;
             }
 
-            difficultyChoice = parseDifficulty(input);
+            const std::string choice = normalizeInput(input);
+
+            for (const DifficultyOption& difficulty : difficulties) {
+                for (const std::string& accepted : difficulty.acceptedNames) {
+                    if (choice == accepted) {
+                        difficultyChoice = difficulty.number;
+                        break;
+                    }
+                }
+
+                if (difficultyChoice != 0) {
+                    break;
+                }
+            }
 
             if (difficultyChoice == 0) {
-                std::cout << "Invalid choice. Please enter 1, 2, or 3 "
+                std::cout
+                    << "Invalid choice. Please enter 1, 2, or 3 "
                     "(one, two, or three).\n\n";
             }
         }
 
-        if (difficultyChoice == 1) {
-            std::cout << "You chose Easy mode. ";
-        } else if (difficultyChoice == 2) {
-            std::cout << "You chose Normal mode. ";
-        } else {
-            std::cout << "You chose Hard mode. ";
+        std::string difficultyName;
+
+        for (const DifficultyOption& difficulty : difficulties) {
+            if (difficulty.number == difficultyChoice) {
+                difficultyName = difficulty.name;
+                break;
+            }
         }
+
+        std::cout << "You chose " << difficultyName << " mode. Is this right (Y/N): ";
 
         std::string confirmation;
 
         while (true) {
-            std::cout << "Is this right (Y/N): ";
-
             if (!std::getline(std::cin, confirmation)) {
                 return 0;
             }
@@ -84,6 +85,7 @@ int IntroductionText::run() {
 
             if (answer.empty()) {
                 std::cout << "No answer was received.\n";
+                std::cout << "Is this right (Y/N): ";
             } else if (answer == "y" || answer == "yes") {
                 std::cout << "\n================================\n";
                 std::cout << "\tLoading world...\n";
@@ -95,6 +97,7 @@ int IntroductionText::run() {
                 break;
             } else {
                 std::cout << "Yes or no answer wasn't provided.\n";
+                std::cout << "Is this right (Y/N): ";
             }
         }
     }
