@@ -146,6 +146,7 @@
     <ClCompile Include="HostileMobs.cpp" />
     <ClCompile Include="IntroductionText.cpp" />
     <ClCompile Include="PlayerSteve.cpp" />
+    <ClCompile Include="Resources.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="ArmorPieces.h" />
@@ -154,6 +155,7 @@
     <ClInclude Include="HostileMobs.h" />
     <ClInclude Include="IntroductionText.h" />
     <ClInclude Include="PlayerSteve.h" />
+    <ClInclude Include="Resources.h" />
     <ClInclude Include="Weapons.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
