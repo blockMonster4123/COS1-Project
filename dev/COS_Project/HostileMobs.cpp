@@ -1,23 +1,26 @@
 #include "HostileMobs.h"
 #include <random>
 
+static std::mt19937& getRandomGenerator() {
+	static std::random_device device;
+	static std::mt19937 generator(device());
+	return generator;
+}
+
+static int randomNumber(int minimum, int maximum) {
+	std::uniform_int_distribution<int> distribution(minimum, maximum);
+	return distribution(getRandomGenerator());
+}
+
 // Randomized damage values for both zombie and skeleton
 HostileMobs::HostileMobs() {
-	std::random_device device;
-	std::mt19937 generator(device());
-
 	// Zombie leader health randomizer
-	std::uniform_int_distribution<int> healthRange(40, 100);
+	leaderZombieHealth = randomNumber(40, 100);
 
 	// Skeleton damage randomizer based on difficulty
-	std::uniform_int_distribution<int> skeletonEasyDamageRange(2, 4);
-	std::uniform_int_distribution<int> skeletonNormalDamageRange(3, 5);
-	std::uniform_int_distribution<int> skeletonHardDamageRange(4, 8);
-
-	leaderZombieHealth = healthRange(generator);
-	skeletonEasyDamage = skeletonEasyDamageRange(generator);
-	skeletonNormalDamage = skeletonNormalDamageRange(generator);
-	skeletonHardDamage = skeletonHardDamageRange(generator);
+	skeletonEasyDamage = randomNumber(2, 4);
+	skeletonNormalDamage = randomNumber(3, 4);
+	skeletonHardDamage = randomNumber(4, 5);
 }
 
 // Returning the zombie damage and health for the different difficulties
@@ -89,4 +92,62 @@ int HostileMobs::getSpiderHardDamage() const {
 
 int HostileMobs::getSpiderHealth() const {
 	return spiderHealth;
+}
+
+MobArmorChances HostileMobs::getArmorChances(MobType mob) const {
+	switch (mob) {
+	case MobType::Zombie:
+		return zombieArmorChances;
+	case MobType::ZombieLeader:
+		return leaderArmorChances;
+	case MobType::Skeleton:
+		return skeletonArmorChances;
+	case MobType::Spider:
+		return {};
+	}
+
+	return {};
+}
+
+// Armor equipped on mobs probabilty
+MobArmor HostileMobs::generateArmor(MobType mob, int difficulty) const {
+	MobArmor armor;
+
+	if (difficulty < 1 || difficulty > 3) {
+		return armor;
+	}
+
+	const MobArmorChances chances = getArmorChances(mob);
+	const int materialRoll = randomNumber(1, 10000);
+
+	if (materialRoll <= chances.leatherPercent * 100.0) {
+		armor.material = ArmorMaterial::Leather;
+	} else if (materialRoll <= (chances.leatherPercent + chances.ironPercent) * 100.0) {
+		armor.material = ArmorMaterial::Iron;
+	} else if (materialRoll <= (chances.leatherPercent + chances.ironPercent + chances.diamondPercent) * 100.0) {
+		armor.material = ArmorMaterial::Diamond;
+	} else {
+		return armor;
+	}
+
+	armor.boots = true;
+
+	const int pieceChance = difficulty == 3 ? 90 : 75;
+
+	if (randomNumber(1, 100) > pieceChance) {
+		return armor;
+	}
+	armor.leggings = true;
+
+	if (randomNumber(1, 100) > pieceChance) {
+		return armor;
+	}
+	armor.chestplate = true;
+
+	if (randomNumber(1, 100) > pieceChance) {
+		return armor;
+	}
+	armor.helmet = true;
+
+	return armor;
 }

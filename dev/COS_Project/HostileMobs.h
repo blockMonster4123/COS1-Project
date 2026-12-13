@@ -1,5 +1,33 @@
 #pragma once
 
+enum class MobType {
+    Zombie,
+    ZombieLeader,
+    Skeleton,
+    Spider
+};
+
+enum class ArmorMaterial {
+    None,
+    Leather,
+    Iron,
+    Diamond
+};
+
+struct MobArmor {
+    ArmorMaterial material = ArmorMaterial::None;
+    bool boots = false;
+    bool leggings = false;
+    bool chestplate = false;
+    bool helmet = false;
+};
+
+struct MobArmorChances {
+    double leatherPercent = 0.0;
+    double ironPercent = 0.0;
+    double diamondPercent = 0.0;
+};
+
 class HostileMobs {
 public:
     HostileMobs();
@@ -27,6 +55,11 @@ public:
     int getSpiderHardDamage() const;
     int getSpiderHealth() const;
 
+    MobArmorChances getArmorChances(MobType mob) const;
+
+    // Difficulty values: 1 = Easy, 2 = Normal, 3 = Hard.
+    MobArmor generateArmor(MobType mob, int difficulty) const;
+
 private:
     // Zombie stats
     double easyZombieDamage = 2.5;
@@ -50,4 +83,8 @@ private:
     int normalSpiderDamage = 2;
     int hardSpiderDamage = 3;
     int spiderHealth = 16;
+
+    MobArmorChances zombieArmorChances{ 37.06, 1.27, 0.04 };
+    MobArmorChances leaderArmorChances{ 37.06, 1.27, 0.04 };
+    MobArmorChances skeletonArmorChances{ 37.06, 1.20, 0.04 };
 };
