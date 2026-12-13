@@ -28,7 +28,7 @@ I have worked on making the text code for the fighting sequences as well as impl
 
 ### Week 3
 
-Stay tuned, this stand up is coming soon...
+I have worked on updating my introduction better and improved its user input. I've also added the start of the actions list the player can choose ranging from gathering resources, item crafting for better armor and weapons, and finding mobs to fight. Some improvements would be making the user input better for the introduction and even the game menu with the action list. A new feature I added is having three out of the four mobs be able to already have armor and it depends based on a percent chance and can determine the material the armor is made out of. I mentioned four due to adding a 'mini boss' mob of the same type but with an increase in health. An obstacle I've encountered is figuring out how to randomize two of the mobs health pool and damage output. I had found out how to do this a few days ago while searching up different ways to randomize number. The next primary goals of mine for week 4 is to complete my fight text, connect everything to the game menu action list, and to clean up the code while finding bugs or issues to resolve.
 
 ### Week 4
 
