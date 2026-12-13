@@ -1,18 +1,32 @@
 #include "IntroductionText.h"
-#include <cctype>
 #include <iostream>
 #include <string>
 
+static bool isWhitespace(char character) {
+    return character == ' ' || character == '\t' || character == '\n' || character == '\r';
+}
+
 static std::string normalizeInput(const std::string& input) {
     std::string normalized;
+    int start = 0;
+    int end = static_cast<int>(input.length());
 
-    for (unsigned char character : input) {
-        const bool isLetter = (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z');
-        const bool isDigit = character >= '0' && character <= '9';
+    while (start < end && isWhitespace(input[start])) {
+        ++start;
+    }
 
-        if (isLetter || isDigit) {
-            normalized += static_cast<char>(std::tolower(character));
+    while (end > start && isWhitespace(input[end - 1])) {
+        --end;
+    }
+
+    for (int i = start; i < end; ++i) {
+        char character = input[i];
+
+        if (character >= 'A' && character <= 'Z') {
+            character += 'a' - 'A';
         }
+
+        normalized += character;
     }
 
     return normalized;
@@ -31,8 +45,7 @@ int IntroductionText::run() {
             std::cout << "What difficulty would you like to play?\n";
 
             for (const DifficultyOption& difficulty : difficulties) {
-                std::cout << difficulty.number << ". "
-                    << difficulty.name << '\n';
+                std::cout << difficulty.number << ". " << difficulty.name << '\n';
             }
 
             std::cout << "Choice: ";
@@ -43,9 +56,14 @@ int IntroductionText::run() {
 
             const std::string choice = normalizeInput(input);
 
+            if (choice.empty()) {
+                std::cout << "No answer was received. Please select a difficulty.\n\n";
+                continue;
+            }
+
             for (const DifficultyOption& difficulty : difficulties) {
                 for (const std::string& accepted : difficulty.acceptedNames) {
-                    if (choice == accepted) {
+                    if (choice == normalizeInput(accepted)) {
                         difficultyChoice = difficulty.number;
                         break;
                     }
@@ -57,8 +75,7 @@ int IntroductionText::run() {
             }
 
             if (difficultyChoice == 0) {
-                std::cout
-                    << "Invalid choice. Please enter 1, 2, or 3 "
+                std::cout << "Invalid choice. Please enter 1, 2, or 3 "
                     "(one, two, or three).\n\n";
             }
         }
@@ -72,20 +89,17 @@ int IntroductionText::run() {
             }
         }
 
-        std::cout << "You chose " << difficultyName << " mode. Is this right (Y/N): ";
-
-        std::string confirmation;
-
         while (true) {
-            if (!std::getline(std::cin, confirmation)) {
+            std::cout << "You chose " << difficultyName << " mode. Is this right (Y/N): ";
+
+            if (!std::getline(std::cin, input)) {
                 return 0;
             }
 
-            const std::string answer = normalizeInput(confirmation);
+            const std::string answer = normalizeInput(input);
 
             if (answer.empty()) {
-                std::cout << "No answer was received.\n";
-                std::cout << "Is this right (Y/N): ";
+                std::cout << "No answer was received. Please enter yes or no.\n\n";
             } else if (answer == "y" || answer == "yes") {
                 std::cout << "\n================================\n";
                 std::cout << "\tLoading world...\n";
@@ -96,8 +110,7 @@ int IntroductionText::run() {
                 std::cout << '\n';
                 break;
             } else {
-                std::cout << "Yes or no answer wasn't provided.\n";
-                std::cout << "Is this right (Y/N): ";
+                std::cout << "Invalid answer. Please enter yes or no.\n\n";
             }
         }
     }
