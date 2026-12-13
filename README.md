@@ -24,7 +24,7 @@ Throughout the week, I've been working on creating the classes for the foundatio
 
 ### Week 2
 
-My next stand up will go here...
+I have worked on making the text code for the fighting sequences as well as implementing damage control for the player and mobs. So far, a obstacle I've encountered would be figuring out how the player can craft and upgrade their gear to fight better. I planned to make another class for resources the player can collect such as wood, leather, etc. I improved the user useability by using switch statements as well as using structs and vectors for my armor class. Planned to continue the fight text and see if I can randomize the armor pieces the mobs can wear.
 
 ### Week 3
 
