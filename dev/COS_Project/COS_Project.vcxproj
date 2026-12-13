@@ -154,6 +154,7 @@
     <ClInclude Include="GameText.h" />
     <ClInclude Include="HostileMobs.h" />
     <ClInclude Include="IntroductionText.h" />
+    <ClInclude Include="Inventory.h" />
     <ClInclude Include="PlayerSteve.h" />
     <ClInclude Include="Resources.h" />
     <ClInclude Include="Weapons.h" />
