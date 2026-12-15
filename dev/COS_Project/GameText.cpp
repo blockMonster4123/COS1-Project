@@ -35,6 +35,31 @@ static std::string normalizeInput(const std::string& input) {
     return choice;
 }
 
+static const char* resourceName(ResourceType type) {
+    switch (type) {
+    case RESOURCE_LEATHER:     return "leather";
+    case RESOURCE_RAW_BEEF:    return "raw beef";
+    case RESOURCE_WOOD:        return "wood";
+    case RESOURCE_COBBLESTONE: return "cobblestone";
+    case RESOURCE_COAL:        return "coal";
+    case RESOURCE_IRON:        return "iron";
+    case RESOURCE_DIAMOND:     return "diamond";
+    default:                   return "supplies";
+    }
+}
+
+void GameText::gatherSupplies() {
+    const GatherResult result = resources.gather(player.getInventory());
+
+    if (result.inventoryFull) {
+        std::cout << "Your inventory is full for all supplies you can gather.\n\n";
+    } else if (!result.dropOccurred || result.amount == 0) {
+        std::cout << "You searched, but didn't find any " << resourceName(result.type) << ".\n\n";
+    } else {
+        std::cout << "You gathered " << result.amount << ' ' << resourceName(result.type) << ".\n\n";
+    }
+}
+
 void GameText::gameRun(int difficulty) {
 #ifdef _WIN32
     Sleep(3000);
@@ -66,7 +91,7 @@ void GameText::gameRun(int difficulty) {
 
     while (true) {
         std::cout << "What would you like to do?\n";
-        
+
         for (const GameAction& action : actions) {
             std::cout << action.number << ". " << action.description << '\n';
         }
@@ -84,22 +109,29 @@ void GameText::gameRun(int difficulty) {
             continue;
         }
 
-        bool validChoice = false;
+        int selectedAction = 0;
         int wordIndex = 0;
 
         for (const GameAction& action : actions) {
             if (choice == std::to_string(action.number) || choice == numberWords[wordIndex]) {
-                validChoice = true;
+                selectedAction = action.number;
                 break;
             }
 
             ++wordIndex;
         }
 
-        if (validChoice) {
-            break;
+        if (selectedAction == 0) {
+            std::cout << "Invalid choice. Please choose any of the numbered actions.\n\n";
+            continue;
         }
 
-        std::cout << "Invalid choice. Please choose any of the numbered actions.\n\n";
+        if (selectedAction == 1) {
+            gatherSupplies();
+        } else if (selectedAction == 5) {
+            return;
+        } else {
+            std::cout << "That action is not implemented yet.\n\n";
+        }
     }
 }

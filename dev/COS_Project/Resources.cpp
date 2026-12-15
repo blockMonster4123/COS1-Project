@@ -1,28 +1,68 @@
 #define _CRT_RAND_S
 #include <stdlib.h>
 #include "Resources.h"
+#include "Inventory.h"
+#include <cstdlib>
 
 static int randomBetween(int minimum, int maximum) {
     unsigned int randomValue = 0;
 
     if (rand_s(&randomValue) != 0) {
-        abort();
+        std::abort();
     }
 
     return minimum + randomValue % (maximum - minimum + 1);
 }
 
+static InventoryItem toInventoryItem(ResourceType type) {
+    switch (type) {
+    case RESOURCE_LEATHER:     return ITEM_LEATHER;
+    case RESOURCE_RAW_BEEF:    return ITEM_RAW_BEEF;
+    case RESOURCE_STEAK:       return ITEM_STEAK;
+    case RESOURCE_WOOD:        return ITEM_WOOD;
+    case RESOURCE_WOOD_PLANKS: return ITEM_WOOD_PLANKS;
+    case RESOURCE_STICKS:      return ITEM_STICKS;
+    case RESOURCE_COBBLESTONE: return ITEM_COBBLESTONE;
+    case RESOURCE_COAL:        return ITEM_COAL;
+    case RESOURCE_IRON:        return ITEM_IRON;
+    case RESOURCE_DIAMOND:     return ITEM_DIAMOND;
+    default:                   return ITEM_LEATHER;
+    }
+}
+
+static bool canGather(ResourceType type, bool hasAnyPickaxe, bool hasStoneOrBetterPickaxe, bool hasIronPickaxe) {
+    switch (type) {
+    case RESOURCE_LEATHER:
+    case RESOURCE_RAW_BEEF:
+    case RESOURCE_WOOD:
+        return true;
+
+    case RESOURCE_COBBLESTONE:
+    case RESOURCE_COAL:
+        return hasAnyPickaxe;
+
+    case RESOURCE_IRON:
+        return hasStoneOrBetterPickaxe;
+
+    case RESOURCE_DIAMOND:
+        return hasIronPickaxe;
+
+    default:
+        return false;
+    }
+}
+
 Resources::Resources() {
-    resources[RESOURCE_LEATHER] = { 0, 2, 0.6667, 0, 64 };
-    resources[RESOURCE_RAW_BEEF] = { 1, 3, 1.0, 0, 64 };
-    resources[RESOURCE_STEAK] = { 0, 0, 0.0, 0, 64 };
-    resources[RESOURCE_WOOD] = { 0, 32, 1.0, 0, 64 };
-    resources[RESOURCE_WOOD_PLANKS] = { 0, 0, 0.0, 0, 64 };
-    resources[RESOURCE_STICKS] = { 0, 0, 0.0, 0, 64 };
-    resources[RESOURCE_COBBLESTONE] = { 0, 32, 1.0, 0, 64 };
-    resources[RESOURCE_COAL] = { 0, 32, 1.0, 0, 64 };
-    resources[RESOURCE_IRON] = { 0, 32, 0.85, 0, 64 };
-    resources[RESOURCE_DIAMOND] = { 0, 32, 0.10, 0, 64 };
+    resources[RESOURCE_LEATHER] = { 0, 2, 0.6667 };
+    resources[RESOURCE_RAW_BEEF] = { 1, 3, 1.0 };
+    resources[RESOURCE_STEAK] = { 0, 0, 0.0 };
+    resources[RESOURCE_WOOD] = { 0, 32, 1.0 };
+    resources[RESOURCE_WOOD_PLANKS] = { 0, 0, 0.0 };
+    resources[RESOURCE_STICKS] = { 0, 0, 0.0 };
+    resources[RESOURCE_COBBLESTONE] = { 0, 32, 1.0 };
+    resources[RESOURCE_COAL] = { 0, 32, 1.0 };
+    resources[RESOURCE_IRON] = { 0, 32, 0.85 };
+    resources[RESOURCE_DIAMOND] = { 0, 32, 0.10 };
 }
 
 double Resources::getDropRate(ResourceType type, bool hasIronPickaxe) const {
@@ -37,78 +77,66 @@ double Resources::getDropRate(ResourceType type, bool hasIronPickaxe) const {
     return resources[type].dropRate;
 }
 
-int Resources::getInventoryCount(ResourceType type) const {
-    if (type < RESOURCE_LEATHER || type >= RESOURCE_COUNT) {
-        return 0;
+GatherResult Resources::gather(Inventory& inventory) const {
+    const bool hasWoodPickaxe = inventory.getItemCount(ITEM_WOOD_PICKAXE) > 0;
+    const bool hasStonePickaxe = inventory.getItemCount(ITEM_STONE_PICKAXE) > 0;
+    const bool hasIronPickaxe = inventory.getItemCount(ITEM_IRON_PICKAXE) > 0;
+
+    const bool hasAnyPickaxe = hasWoodPickaxe || hasStonePickaxe || hasIronPickaxe;
+    const bool hasStoneOrBetterPickaxe = hasStonePickaxe || hasIronPickaxe;
+
+    const ResourceType possibleResources[] = {
+        RESOURCE_LEATHER,
+        RESOURCE_RAW_BEEF,
+        RESOURCE_WOOD,
+        RESOURCE_COBBLESTONE,
+        RESOURCE_COAL,
+        RESOURCE_IRON,
+        RESOURCE_DIAMOND
+    };
+
+    ResourceType availableResources[7];
+    int availableCount = 0;
+    int eligibleCount = 0;
+
+    for (int i = 0; i < 7; ++i) {
+        const ResourceType type = possibleResources[i];
+
+        if (!canGather(type, hasAnyPickaxe, hasStoneOrBetterPickaxe, hasIronPickaxe)) {
+            continue;
+        }
+
+        ++eligibleCount;
+
+        if (inventory.getRemainingSpace(toInventoryItem(type)) > 0) {
+            availableResources[availableCount] = type;
+            ++availableCount;
+        }
     }
 
-    return resources[type].inventory;
-}
-
-int Resources::gather(ResourceType type, bool hasIronPickaxe) {
-    if (type < RESOURCE_LEATHER || type >= RESOURCE_COUNT) {
-        return 0;
+    if (availableCount == 0) {
+        return { RESOURCE_COUNT, 0, false, eligibleCount > 0 };
     }
 
-    ResourceInfo& resource = resources[type];
+    const ResourceType type = availableResources[randomBetween(0, availableCount - 1)];
 
     if (randomBetween(0, 9999) >= getDropRate(type, hasIronPickaxe) * 10000.0) {
-        return 0;
+        return { type, 0, false, false };
     }
 
-    int droppedItems = randomBetween(
-        resource.minDroppedItems,
-        resource.maxDroppedItems
-    );
+    const int droppedItems = randomBetween(resources[type].minDroppedItems, resources[type].maxDroppedItems);
 
-    int spaceRemaining = resource.maximumInventorySpace - resource.inventory;
-    int itemsAdded = droppedItems < spaceRemaining ? droppedItems : spaceRemaining;
-
-    resource.inventory += itemsAdded;
-    return itemsAdded;
-}
-
-bool Resources::craftWoodPlanks() {
-    ResourceInfo& wood = resources[RESOURCE_WOOD];
-    ResourceInfo& planks = resources[RESOURCE_WOOD_PLANKS];
-
-    if (wood.inventory < 1 || planks.maximumInventorySpace - planks.inventory < 4) {
-        return false;
+    if (droppedItems == 0) {
+        return { type, 0, true, false };
     }
 
-    --wood.inventory;
-    planks.inventory += 4;
-    return true;
-}
+    const InventoryItem item = toInventoryItem(type);
+    const int remainingSpace = inventory.getRemainingSpace(item);
+    const int itemsToAdd = droppedItems < remainingSpace ? droppedItems : remainingSpace;
 
-bool Resources::craftSticks() {
-    ResourceInfo& planks = resources[RESOURCE_WOOD_PLANKS];
-    ResourceInfo& sticks = resources[RESOURCE_STICKS];
-
-    if (planks.inventory < 2 || sticks.maximumInventorySpace - sticks.inventory < 4) {
-        return false;
+    if (!inventory.addItem(item, itemsToAdd)) {
+        return { type, 0, false, true };
     }
 
-    planks.inventory -= 2;
-    sticks.inventory += 4;
-    return true;
-}
-
-bool Resources::cookSteak(int rawBeefToCook) {
-    if (rawBeefToCook < 1 || rawBeefToCook > 8) {
-        return false;
-    }
-
-    ResourceInfo& coal = resources[RESOURCE_COAL];
-    ResourceInfo& rawBeef = resources[RESOURCE_RAW_BEEF];
-    ResourceInfo& steak = resources[RESOURCE_STEAK];
-
-    if (coal.inventory < 1 || rawBeef.inventory < rawBeefToCook || steak.maximumInventorySpace - steak.inventory < rawBeefToCook) {
-        return false;
-    }
-
-    --coal.inventory;
-    rawBeef.inventory -= rawBeefToCook;
-    steak.inventory += rawBeefToCook;
-    return true;
+    return { type, itemsToAdd, true, false };
 }

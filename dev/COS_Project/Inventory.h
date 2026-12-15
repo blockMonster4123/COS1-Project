@@ -40,6 +40,14 @@ public:
         return itemCounts[item];
     }
 
+    int getRemainingSpace(InventoryItem item) const {
+        if (!isValidItem(item)) {
+            return 0;
+        }
+
+        return maximumStackSize - itemCounts[item];
+    }
+
     bool canAddItem(InventoryItem item, int amount = 1) const {
         if (!isValidItem(item) || amount <= 0) {
             return false;

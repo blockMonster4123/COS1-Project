@@ -1,4 +1,5 @@
 #pragma once
+#include "Inventory.h"
 
 enum DifficultyLevel {
 	DIFFICULTY_EASY,
@@ -30,9 +31,13 @@ public:
 
     double getDamageTaken(HostileMobType mob, DifficultyLevel difficulty, ArmorSet armor) const;
 
+	Inventory& getInventory();
+	const Inventory& getInventory() const;
+
 private:
     int playerHealth = 20;
     int baseDamage = 1;
     double critDamage = 0.5;
     double critChance = 0.7;
+	Inventory inventory;
 };
