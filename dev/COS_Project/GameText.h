@@ -15,6 +15,9 @@ public:
 
 private:
     void gatherSupplies();
+    void craftItems();
+    void lookInInventory();
+    void clearConsole();
 
     PlayerSteve player;
     Resources resources;
