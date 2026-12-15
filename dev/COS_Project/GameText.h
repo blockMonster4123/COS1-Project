@@ -1,4 +1,6 @@
 #pragma once
+#include "PlayerSteve.h"
+#include "Resources.h"
 #include <string>
 #include <vector>
 
@@ -12,7 +14,12 @@ public:
     void gameRun(int difficulty);
 
 private:
-    std::vector<GameAction> actions {
+    void gatherSupplies();
+
+    PlayerSteve player;
+    Resources resources;
+
+    std::vector<GameAction> actions{
         { 1, "Gather supplies" },
         { 2, "Craft items" },
         { 3, "Look in your inventory" },

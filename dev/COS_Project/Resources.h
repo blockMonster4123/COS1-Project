@@ -1,5 +1,7 @@
 #pragma once
 
+class Inventory;
+
 enum ResourceType {
     RESOURCE_LEATHER,
     RESOURCE_RAW_BEEF,
@@ -14,26 +16,25 @@ enum ResourceType {
     RESOURCE_COUNT
 };
 
+struct GatherResult {
+    ResourceType type;
+    int amount;
+    bool dropOccurred;
+    bool inventoryFull;
+};
+
 class Resources {
 public:
     Resources();
 
-    int gather(ResourceType type, bool hasIronPickaxe = false);
-
-    int getInventoryCount(ResourceType type) const;
+    GatherResult gather(Inventory& inventory) const;
     double getDropRate(ResourceType type, bool hasIronPickaxe = false) const;
-
-    bool craftWoodPlanks();
-    bool craftSticks();
-    bool cookSteak(int rawBeefToCook);
 
 private:
     struct ResourceInfo {
         int minDroppedItems;
         int maxDroppedItems;
         double dropRate;
-        int inventory;
-        int maximumInventorySpace;
     };
 
     ResourceInfo resources[RESOURCE_COUNT];

@@ -75,3 +75,11 @@ double PlayerSteve::getDamageTaken(HostileMobType mob, DifficultyLevel difficult
 
     return randomDamage(minimum, maximum);
 }
+
+Inventory& PlayerSteve::getInventory() {
+    return inventory;
+}
+
+const Inventory& PlayerSteve::getInventory() const {
+    return inventory;
+}
