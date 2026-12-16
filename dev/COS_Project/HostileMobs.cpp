@@ -109,6 +109,47 @@ MobArmorChances HostileMobs::getArmorChances(MobType mob) const {
 	return {};
 }
 
+double HostileMobs::getAttackDamage(MobType mob, int difficulty) const {
+	if (difficulty < 1 || difficulty > 3) {
+		return 0.0;
+	}
+
+	switch (mob) {
+	case MobType::Zombie:
+	case MobType::ZombieLeader:
+		if (difficulty == 1) return easyZombieDamage;
+		if (difficulty == 2) return normalZombieDamage;
+		return hardZombieDamage;
+
+	case MobType::Skeleton:
+		if (difficulty == 1) return skeletonEasyDamage;
+		if (difficulty == 2) return skeletonNormalDamage;
+		return skeletonHardDamage;
+
+	case MobType::Spider:
+		if (difficulty == 1) return easySpiderDamage;
+		if (difficulty == 2) return normalSpiderDamage;
+		return hardSpiderDamage;
+	}
+
+	return 0.0;
+}
+
+int HostileMobs::getHealth(MobType mob) const {
+	switch (mob) {
+	case MobType::Zombie:
+		return zombieHealth;
+	case MobType::ZombieLeader:
+		return leaderZombieHealth;
+	case MobType::Skeleton:
+		return skeletonHealth;
+	case MobType::Spider:
+		return spiderHealth;
+	}
+
+	return 0;
+}
+
 // Armor equipped on mobs probabilty
 MobArmor HostileMobs::generateArmor(MobType mob, int difficulty) const {
 	MobArmor armor;

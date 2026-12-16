@@ -28,6 +28,10 @@ public:
     int getBaseDamage() const;
     double getCritDamage() const;
     double getCritChance() const;
+	double getCurrentHealth() const;
+	void takeDamage(double damage);
+	void heal(double amount);
+	void respawn();
 
     double getDamageTaken(HostileMobType mob, DifficultyLevel difficulty, ArmorSet armor) const;
 
@@ -35,7 +39,7 @@ public:
 	const Inventory& getInventory() const;
 
 private:
-    int playerHealth = 20;
+    double playerHealth = 20.0;
     int baseDamage = 1;
     double critDamage = 0.5;
     double critChance = 0.7;
