@@ -55,6 +55,9 @@ public:
     int getSpiderHardDamage() const;
     int getSpiderHealth() const;
 
+    double getAttackDamage(MobType mob, int difficulty) const;
+    int getHealth(MobType mob) const;
+
     MobArmorChances getArmorChances(MobType mob) const;
 
     // Difficulty values: 1 = Easy, 2 = Normal, 3 = Hard.

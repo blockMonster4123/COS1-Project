@@ -1,6 +1,8 @@
 #pragma once
 #include "PlayerSteve.h"
 #include "Resources.h"
+#include "HostileMobs.h"
+#include "Weapons.h"
 #include <string>
 #include <vector>
 
@@ -11,13 +13,18 @@ struct GameAction {
 
 class GameText {
 public:
-    void gameRun(int difficulty);
+    bool gameRun(int difficulty);
 
 private:
     void gatherSupplies();
     void craftItems();
     void lookInInventory();
     void clearConsole();
+
+    void findMobs(int difficulty);
+    bool fightMobs(int difficulty, int mobCount);
+    HostileMobs hostileMobs;
+    Weapons weapons;
 
     PlayerSteve player;
     Resources resources;

@@ -6,7 +6,7 @@ public:
     int woodSword = 4;
     int stoneSword = 5;
     int ironSword = 6;
-    int diamondSword = 6;
+    int diamondSword = 7;
 
     int woodAxe = 7;
     int stoneAxe = 9;

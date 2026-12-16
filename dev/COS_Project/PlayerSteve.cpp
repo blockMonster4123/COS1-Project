@@ -22,7 +22,32 @@ static double randomDamage(double minimum, double maximum) {
 PlayerSteve::PlayerSteve() = default;
 
 int PlayerSteve::getPlayerHealth() const {
+    return static_cast<int>(playerHealth);
+}
+
+double PlayerSteve::getCurrentHealth() const {
     return playerHealth;
+}
+
+void PlayerSteve::takeDamage(double damage) {
+    playerHealth -= damage;
+
+    if (playerHealth < 0.0) {
+        playerHealth = 0.0;
+    }
+}
+
+void PlayerSteve::heal(double amount) {
+    playerHealth += amount;
+
+    if (playerHealth > 20.0) {
+        playerHealth = 20.0;
+    }
+}
+
+void PlayerSteve::respawn() {
+    playerHealth = 20.0;
+    inventory.clear();
 }
 
 int PlayerSteve::getBaseDamage() const {

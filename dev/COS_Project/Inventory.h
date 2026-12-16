@@ -45,6 +45,13 @@ class Inventory {
 public:
     Inventory() : itemCounts{}, equippedItems{} {}
 
+    void clear() {
+        for (int i = 0; i < INVENTORY_ITEM_COUNT; ++i) {
+            itemCounts[i] = 0;
+            equippedItems[i] = false;
+        }
+    }
+
     int getItemCount(InventoryItem item) const {
         if (!isValidItem(item)) {
             return 0;
