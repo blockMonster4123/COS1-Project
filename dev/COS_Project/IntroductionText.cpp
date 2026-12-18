@@ -22,6 +22,7 @@ namespace {
         }
 
         std::string normalized;
+
         for (std::size_t i = start; i < end; ++i) {
             char character = input[i];
 
@@ -79,8 +80,7 @@ namespace {
         }
 
         static const std::vector<std::pair<std::size_t, std::vector<std::string>>> numberWords{
-            { 0,{ "zero", "oh" } }, { 1,{ "one", "won", "wun" } }, { 2,{ "two", "to", "too", "tu" } }, { 3,{ "three", "tree", "thre" } }, { 4,{ "four", "for", "fore" } }, { 5,{ "five" } },
-            { 6,{ "six" } }, { 7,{ "seven" } }, { 8,{ "eight", "ate" } }, { 9,{ "nine" } }, { 10,{ "ten" } }
+            { 0,{ "zero", "oh" } }, { 1,{ "one", "won", "wun" } }, { 2,{ "two", "to", "too", "tu" } }, { 3,{ "three", "tree", "thre" } }
         };
 
         for (const auto& entry : numberWords) {
@@ -117,7 +117,7 @@ namespace {
     }
 }
 
-bool IntroductionText::run(const WorldSaveManager& saveManager, WorldSave& selectedWorld, std::size_t& selectedWorldIndex) {
+int IntroductionText::run(const WorldSaveManager& saveManager, WorldSave& selectedWorld, std::size_t& selectedWorldIndex) {
     selectedWorldIndex = WorldSaveManager::noWorldIndex();
 
     while (true) {
@@ -126,11 +126,12 @@ bool IntroductionText::run(const WorldSaveManager& saveManager, WorldSave& selec
         std::cout << "==================================================================\n\n";
         std::cout << "1. Create a new world\n";
         std::cout << "2. Load an existing world\n";
+        std::cout << "3. Exit the game\n";
         std::cout << "Choice: ";
 
         std::string input;
         if (!std::getline(std::cin, input)) {
-            return false;
+            return 0;
         }
 
         const std::string normalized = normalizeInput(input);
@@ -140,9 +141,14 @@ bool IntroductionText::run(const WorldSaveManager& saveManager, WorldSave& selec
         }
 
         std::size_t menuChoice = 0;
-        if (!parseChoice(normalized, 2, menuChoice) || (menuChoice != 1 && menuChoice != 2)) {
+        if (!parseChoice(normalized, 3, menuChoice) || (menuChoice < 1 || menuChoice > 3)) {
             printInvalidAnswer();
             continue;
+        }
+
+        if (menuChoice == 3) {
+            std::cout << '\n';
+            return 0;
         }
 
         if (menuChoice == 1) {
@@ -150,8 +156,9 @@ bool IntroductionText::run(const WorldSaveManager& saveManager, WorldSave& selec
 
             while (true) {
                 std::cout << "Enter a name for your world: ";
+
                 if (!std::getline(std::cin, input)) {
-                    return false;
+                    return 0;
                 }
 
                 newWorld.name = trimName(input);
@@ -163,6 +170,7 @@ bool IntroductionText::run(const WorldSaveManager& saveManager, WorldSave& selec
             }
 
             int difficultyChoice = 0;
+
             while (difficultyChoice == 0) {
                 std::cout << "\nWhat difficulty would you like to play?\n";
 
@@ -171,8 +179,9 @@ bool IntroductionText::run(const WorldSaveManager& saveManager, WorldSave& selec
                 }
 
                 std::cout << "Choice: ";
+
                 if (!std::getline(std::cin, input)) {
-                    return false;
+                    return 0;
                 }
 
                 const std::string difficultyInput = normalizeInput(input);
@@ -203,14 +212,14 @@ bool IntroductionText::run(const WorldSaveManager& saveManager, WorldSave& selec
                 std::cout << "You chose " << difficultyName(difficultyChoice) << " mode. Is this right (Y/N): ";
 
                 if (!std::getline(std::cin, input)) {
-                    return false;
+                    return 0;
                 }
 
                 const std::string answer = normalizeInput(input);
+
                 if (answer.empty()) {
                     printMissingAnswer();
-                }
-                else if (answer == "y" || answer == "yes") {
+                } else if (answer == "y" || answer == "yes") {
                     newWorld.difficulty = difficultyChoice;
                     selectedWorld = std::move(newWorld);
                     selectedWorldIndex = WorldSaveManager::noWorldIndex();
@@ -218,7 +227,7 @@ bool IntroductionText::run(const WorldSaveManager& saveManager, WorldSave& selec
                     std::cout << "\n================================\n";
                     std::cout << "\tLoading world...\n";
                     std::cout << "================================\n";
-                    return true;
+                    return 1;
                 } else if (answer == "n" || answer == "no") {
                     break;
                 } else {
@@ -229,27 +238,31 @@ bool IntroductionText::run(const WorldSaveManager& saveManager, WorldSave& selec
             const std::vector<WorldSave>& worlds = saveManager.worlds();
 
             if (worlds.empty()) {
-                std::cout << "No world is saved. Create a new world to get started.\n\n";
+                std::cout << "No world is saved. " << "Create a new world to get started.\n\n";
                 continue;
             }
 
             std::cout << "\n0. Go back to the start\n";
+
             for (std::size_t i = 0; i < worlds.size(); ++i) {
                 std::cout << i + 1 << ". " << worlds[i].name << " (" << difficultyName(worlds[i].difficulty) << ")\n";
             }
 
             std::cout << "Choice: ";
+
             if (!std::getline(std::cin, input)) {
-                return false;
+                return 0;
             }
 
             const std::string saveInput = normalizeInput(input);
+
             if (saveInput.empty()) {
                 printMissingAnswer();
                 continue;
             }
 
             std::size_t saveChoice = 0;
+
             if (!parseChoice(saveInput, worlds.size(), saveChoice)) {
                 printInvalidAnswer();
                 continue;
@@ -262,8 +275,9 @@ bool IntroductionText::run(const WorldSaveManager& saveManager, WorldSave& selec
 
             selectedWorldIndex = saveChoice - 1;
             selectedWorld = worlds[selectedWorldIndex];
+
             std::cout << "\nLoading " << selectedWorld.name << "...\n";
-            return true;
+            return 1;
         }
     }
 }

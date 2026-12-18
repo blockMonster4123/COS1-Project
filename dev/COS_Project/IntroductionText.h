@@ -1,5 +1,6 @@
 #pragma once
 #include "WorldSave.h"
+#include <cstddef>
 #include <string>
 #include <vector>
 
@@ -11,7 +12,7 @@ struct DifficultyOption {
 
 class IntroductionText {
 public:
-    bool run(const WorldSaveManager& saveManager, WorldSave& selectedWorld, std::size_t& selectedWorldIndex);
+    int run(const WorldSaveManager& saveManager, WorldSave& selectedWorld, std::size_t& selectedWorldIndex);
 
 private:
     std::vector<DifficultyOption> difficulties{

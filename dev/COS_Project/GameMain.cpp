@@ -1,8 +1,17 @@
 #include "GameText.h"
 #include "IntroductionText.h"
 #include "WorldSave.h"
+#include <cstdlib>
 #include <iostream>
 #include <string>
+
+static void clearConsole() {
+#ifdef _WIN32
+    std::system("cls");
+#else
+    std::system("clear");
+#endif
+}
 
 int main() {
     WorldSaveManager saveManager;
@@ -14,12 +23,16 @@ int main() {
     }
 
     while (true) {
+        clearConsole();
+
         IntroductionText introduction;
         WorldSave selectedWorld;
         std::size_t selectedWorldIndex = WorldSaveManager::noWorldIndex();
 
-        if (!introduction.run(
-            saveManager, selectedWorld, selectedWorldIndex)) {
+        const int introductionResult = introduction.run(saveManager, selectedWorld, selectedWorldIndex);
+
+        if (introductionResult == 0) {
+            clearConsole();
             return 0;
         }
 
@@ -44,5 +57,7 @@ int main() {
             std::cerr << "Could not save worlds: " << error << '\n';
             return 1;
         }
+
+        clearConsole();
     }
 }
