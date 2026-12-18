@@ -32,6 +32,6 @@ private:
         { 2, "Craft items" },
         { 3, "Look in your inventory" },
         { 4, "Find mobs to fight" },
-        { 5, "Exit the world" }
+        { 5, "Save and exit the world" }
     };
 };
