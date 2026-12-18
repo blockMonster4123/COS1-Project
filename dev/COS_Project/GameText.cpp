@@ -400,7 +400,9 @@ void GameText::lookInInventory() {
             }
         } else if (action == "eat" || action == "ate" || action == "eating") {
             if (inventory.eatItem(item)) {
-                std::cout << itemName(item) << " consumed.\n";
+                const double healing = item == ITEM_RAW_BEEF ? 2.0 : 4.0;
+                player.heal(healing);
+                std::cout << itemName(item) << " consumed. You recovered " << healing << " health.\n";
             } else {
                 std::cout << "That item cannot be eaten.\n";
             }
