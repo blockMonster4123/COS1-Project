@@ -33,6 +33,8 @@ public:
 	void heal(double amount);
 	void respawn();
 
+	bool restoreState(double health, const Inventory::ItemCounts& itemCounts, const Inventory::EquippedItems& equippedItems);
+
     double getDamageTaken(HostileMobType mob, DifficultyLevel difficulty, ArmorSet armor) const;
 
 	Inventory& getInventory();

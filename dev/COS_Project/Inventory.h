@@ -1,4 +1,5 @@
 #pragma once
+#include <array>
 
 enum InventoryItem {
     ITEM_LEATHER,
@@ -43,6 +44,59 @@ enum InventoryItem {
 
 class Inventory {
 public:
+    using ItemCounts = std::array<int, INVENTORY_ITEM_COUNT>;
+    using EquippedItems = std::array<bool, INVENTORY_ITEM_COUNT>;
+
+    ItemCounts getItemCounts() const {
+        ItemCounts counts{};
+
+        for (int i = 0; i < INVENTORY_ITEM_COUNT; ++i) {
+            counts[i] = itemCounts[i];
+        }
+
+        return counts;
+    }
+
+    EquippedItems getEquippedItems() const {
+        EquippedItems equipped{};
+
+        for (int i = 0; i < INVENTORY_ITEM_COUNT; ++i) {
+            equipped[i] = equippedItems[i];
+        }
+
+        return equipped;
+    }
+
+    bool restoreState(const ItemCounts& counts, const EquippedItems& equipped) {
+        bool occupiedSlots[8]{};
+
+        for (int i = 0; i < INVENTORY_ITEM_COUNT; ++i) {
+            const InventoryItem item = static_cast<InventoryItem>(i);
+            const int maximum = isEquipment(item) ? 1 : maximumStackSize;
+
+            if (counts[i] < 0 || counts[i] > maximum) {
+                return false;
+            }
+
+            if (equipped[i]) {
+                const int slot = equipmentSlot(item);
+
+                if (slot == 0 || counts[i] == 0 || occupiedSlots[slot]) {
+                    return false;
+                }
+
+                occupiedSlots[slot] = true;
+            }
+        }
+
+        for (int i = 0; i < INVENTORY_ITEM_COUNT; ++i) {
+            itemCounts[i] = counts[i];
+            equippedItems[i] = equipped[i];
+        }
+
+        return true;
+    }
+
     Inventory() : itemCounts{}, equippedItems{} {}
 
     void clear() {

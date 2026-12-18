@@ -2,6 +2,7 @@
 #include "FightText.h"
 #include "PlayerSteve.h"
 #include "Resources.h"
+#include "WorldSave.h"
 #include <string>
 #include <vector>
 
@@ -13,13 +14,14 @@ struct GameAction {
 class GameText {
 public:
     GameText();
-    bool gameRun(int difficulty);
+    bool gameRun(WorldSave& world);
 
 private:
     void gatherSupplies();
     void craftItems();
     void lookInInventory();
     void clearConsole();
+    void savePlayerState(WorldSave& world) const;
 
     PlayerSteve player;
     Resources resources;

@@ -2,6 +2,20 @@
 #include <stdlib.h>
 #include "PlayerSteve.h"
 #include <cstdlib>
+#include <cmath>
+
+bool PlayerSteve::restoreState(double health, const Inventory::ItemCounts& itemCounts, const Inventory::EquippedItems& equippedItems) {
+    if (!std::isfinite(health) || health < 0.0 || health > 20.0) {
+        return false;
+    }
+
+    if (!inventory.restoreState(itemCounts, equippedItems)) {
+        return false;
+    }
+
+    playerHealth = health;
+    return true;
+}
 
 static double randomDamage(double minimum, double maximum) {
     unsigned int randomValue = 0;
