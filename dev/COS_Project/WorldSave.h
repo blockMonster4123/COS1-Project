@@ -212,8 +212,7 @@ private:
         return std::filesystem::path(executablePath).parent_path() / L"world_saves.txt";
 #else
         try {
-            return std::filesystem::read_symlink("/proc/self/exe")
-                .parent_path() / "world_saves.txt";
+            return std::filesystem::read_symlink("/proc/self/exe").parent_path() / "world_saves.txt";
         } catch (const std::filesystem::filesystem_error& exception) {
             error = exception.what();
             return {};

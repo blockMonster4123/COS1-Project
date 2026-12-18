@@ -202,14 +202,33 @@ bool FightText::fightMobs(int difficulty, int mobCount) {
 
         if (!anyAlive) {
             std::cout << "\nYou defeated all the mobs.\n";
-            std::cout << "1. Continue searching for mobs\n" << "2. Return to the actions list\nChoice: ";
 
-            std::string input;
-            if (!std::getline(std::cin, input) || input != "1") {
-                return false;
+            while (true) {
+                std::cout << "1. Continue searching for mobs\n";
+                std::cout << "2. Return to the actions list\n";
+                std::cout << "Choice: ";
+
+                std::string input;
+                if (!std::getline(std::cin, input)) {
+                    clearConsole();
+                    return false;
+                }
+
+                if (input == "1") {
+                    return findMobs(difficulty);
+                }
+
+                if (input == "2") {
+                    clearConsole();
+                    return false;
+                }
+
+                if (input.empty()) {
+                    std::cout << "No answer was provided. Please try again.\n";
+                } else {
+                    std::cout << "Invalid answer. Please try again.\n";
+                }
             }
-
-            return findMobs(difficulty);
         }
 
         clearConsole();
