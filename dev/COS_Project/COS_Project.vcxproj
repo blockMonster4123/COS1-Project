@@ -158,6 +158,7 @@
     <ClInclude Include="PlayerSteve.h" />
     <ClInclude Include="Resources.h" />
     <ClInclude Include="Weapons.h" />
+    <ClInclude Include="WorldSave.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

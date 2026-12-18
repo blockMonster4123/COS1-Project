@@ -28,32 +28,19 @@ struct CraftRecipe {
 };
 
 static const CraftRecipe recipes[] = {
-    { "Wood planks", ITEM_WOOD, 1, ITEM_LEATHER, 0, ITEM_WOOD_PLANKS, 4, RECIPE_STANDARD },
-    { "Sticks", ITEM_WOOD_PLANKS, 2, ITEM_LEATHER, 0, ITEM_STICKS, 4, RECIPE_STANDARD },
-    { "Leather helmet", ITEM_LEATHER, 5, ITEM_LEATHER, 0, ITEM_LEATHER_HELMET, 1, RECIPE_STANDARD },
-    { "Leather chestplate", ITEM_LEATHER, 8, ITEM_LEATHER, 0, ITEM_LEATHER_CHESTPLATE, 1, RECIPE_STANDARD },
-    { "Leather leggings", ITEM_LEATHER, 7, ITEM_LEATHER, 0, ITEM_LEATHER_LEGGINGS, 1, RECIPE_STANDARD },
-    { "Leather boots", ITEM_LEATHER, 4, ITEM_LEATHER, 0, ITEM_LEATHER_BOOTS, 1, RECIPE_STANDARD },
-    { "Iron helmet", ITEM_IRON, 5, ITEM_LEATHER, 0, ITEM_IRON_HELMET, 1, RECIPE_STANDARD },
-    { "Iron chestplate", ITEM_IRON, 8, ITEM_LEATHER, 0, ITEM_IRON_CHESTPLATE, 1, RECIPE_STANDARD },
-    { "Iron leggings", ITEM_IRON, 7, ITEM_LEATHER, 0, ITEM_IRON_LEGGINGS, 1, RECIPE_STANDARD },
-    { "Iron boots", ITEM_IRON, 4, ITEM_LEATHER, 0, ITEM_IRON_BOOTS, 1, RECIPE_STANDARD },
-    { "Diamond helmet", ITEM_DIAMOND, 5, ITEM_LEATHER, 0, ITEM_DIAMOND_HELMET, 1, RECIPE_STANDARD },
-    { "Diamond chestplate", ITEM_DIAMOND, 8, ITEM_LEATHER, 0, ITEM_DIAMOND_CHESTPLATE, 1, RECIPE_STANDARD },
-    { "Diamond leggings", ITEM_DIAMOND, 7, ITEM_LEATHER, 0, ITEM_DIAMOND_LEGGINGS, 1, RECIPE_STANDARD },
-    { "Diamond boots", ITEM_DIAMOND, 4, ITEM_LEATHER, 0, ITEM_DIAMOND_BOOTS, 1, RECIPE_STANDARD },
-    { "Wood sword", ITEM_WOOD_PLANKS, 2, ITEM_STICKS, 1, ITEM_WOOD_SWORD, 1, RECIPE_STANDARD },
-    { "Wood axe", ITEM_WOOD_PLANKS, 3, ITEM_STICKS, 2, ITEM_WOOD_AXE, 1, RECIPE_STANDARD },
-    { "Wood pickaxe", ITEM_WOOD_PLANKS, 3, ITEM_STICKS, 2, ITEM_WOOD_PICKAXE, 1, RECIPE_STANDARD },
-    { "Stone sword", ITEM_COBBLESTONE, 2, ITEM_STICKS, 1, ITEM_STONE_SWORD, 1, RECIPE_STANDARD },
-    { "Stone axe", ITEM_COBBLESTONE, 3, ITEM_STICKS, 2, ITEM_STONE_AXE, 1, RECIPE_STANDARD },
-    { "Stone pickaxe", ITEM_COBBLESTONE, 3, ITEM_STICKS, 2, ITEM_STONE_PICKAXE, 1, RECIPE_STANDARD },
-    { "Iron sword", ITEM_IRON, 2, ITEM_STICKS, 1, ITEM_IRON_SWORD, 1, RECIPE_STANDARD },
-    { "Iron axe", ITEM_IRON, 3, ITEM_STICKS, 2, ITEM_IRON_AXE, 1, RECIPE_STANDARD },
-    { "Iron pickaxe", ITEM_IRON, 3, ITEM_STICKS, 2, ITEM_IRON_PICKAXE, 1, RECIPE_STANDARD },
-    { "Diamond sword", ITEM_DIAMOND, 2, ITEM_STICKS, 1, ITEM_DIAMOND_SWORD, 1, RECIPE_STANDARD },
-    { "Diamond axe", ITEM_DIAMOND, 3, ITEM_STICKS, 2, ITEM_DIAMOND_AXE, 1, RECIPE_STANDARD },
-    { "Diamond pickaxe", ITEM_DIAMOND, 3, ITEM_STICKS, 2, ITEM_DIAMOND_PICKAXE, 1, RECIPE_STANDARD },
+    { "Wood planks", ITEM_WOOD, 1, ITEM_LEATHER, 0, ITEM_WOOD_PLANKS, 4, RECIPE_STANDARD }, { "Sticks", ITEM_WOOD_PLANKS, 2, ITEM_LEATHER, 0, ITEM_STICKS, 4, RECIPE_STANDARD }, { "Leather helmet",
+    ITEM_LEATHER, 5, ITEM_LEATHER, 0, ITEM_LEATHER_HELMET, 1, RECIPE_STANDARD }, { "Leather chestplate", ITEM_LEATHER, 8, ITEM_LEATHER, 0, ITEM_LEATHER_CHESTPLATE, 1, RECIPE_STANDARD }, 
+    { "Leather leggings", ITEM_LEATHER, 7, ITEM_LEATHER, 0, ITEM_LEATHER_LEGGINGS, 1, RECIPE_STANDARD }, { "Leather boots", ITEM_LEATHER, 4, ITEM_LEATHER, 0, ITEM_LEATHER_BOOTS, 1, RECIPE_STANDARD }
+    , { "Iron helmet", ITEM_IRON, 5, ITEM_LEATHER, 0, ITEM_IRON_HELMET, 1, RECIPE_STANDARD }, { "Iron chestplate", ITEM_IRON, 8, ITEM_LEATHER, 0, ITEM_IRON_CHESTPLATE, 1, RECIPE_STANDARD }, 
+    { "Iron leggings", ITEM_IRON, 7, ITEM_LEATHER, 0, ITEM_IRON_LEGGINGS, 1, RECIPE_STANDARD }, { "Iron boots", ITEM_IRON, 4, ITEM_LEATHER, 0, ITEM_IRON_BOOTS, 1, RECIPE_STANDARD }, 
+    { "Diamond helmet", ITEM_DIAMOND, 5, ITEM_LEATHER, 0, ITEM_DIAMOND_HELMET, 1, RECIPE_STANDARD }, { "Diamond chestplate", ITEM_DIAMOND, 8, ITEM_LEATHER, 0, ITEM_DIAMOND_CHESTPLATE, 1, 
+    RECIPE_STANDARD }, { "Diamond leggings", ITEM_DIAMOND, 7, ITEM_LEATHER, 0, ITEM_DIAMOND_LEGGINGS, 1, RECIPE_STANDARD }, { "Diamond boots", ITEM_DIAMOND, 4, ITEM_LEATHER, 0, ITEM_DIAMOND_BOOTS,
+    1, RECIPE_STANDARD }, { "Wood sword", ITEM_WOOD_PLANKS, 2, ITEM_STICKS, 1, ITEM_WOOD_SWORD, 1, RECIPE_STANDARD }, { "Wood axe", ITEM_WOOD_PLANKS, 3, ITEM_STICKS, 2, ITEM_WOOD_AXE, 1, 
+    RECIPE_STANDARD }, { "Wood pickaxe", ITEM_WOOD_PLANKS, 3, ITEM_STICKS, 2, ITEM_WOOD_PICKAXE, 1, RECIPE_STANDARD }, { "Stone sword", ITEM_COBBLESTONE, 2, ITEM_STICKS, 1, ITEM_STONE_SWORD, 1, 
+    RECIPE_STANDARD }, { "Stone axe", ITEM_COBBLESTONE, 3, ITEM_STICKS, 2, ITEM_STONE_AXE, 1, RECIPE_STANDARD }, { "Stone pickaxe", ITEM_COBBLESTONE, 3, ITEM_STICKS, 2, ITEM_STONE_PICKAXE, 1, 
+    RECIPE_STANDARD }, { "Iron sword", ITEM_IRON, 2, ITEM_STICKS, 1, ITEM_IRON_SWORD, 1, RECIPE_STANDARD }, { "Iron axe", ITEM_IRON, 3, ITEM_STICKS, 2, ITEM_IRON_AXE, 1, RECIPE_STANDARD }, 
+    { "Iron pickaxe", ITEM_IRON, 3, ITEM_STICKS, 2, ITEM_IRON_PICKAXE, 1, RECIPE_STANDARD }, { "Diamond sword", ITEM_DIAMOND, 2, ITEM_STICKS, 1, ITEM_DIAMOND_SWORD, 1, RECIPE_STANDARD }, 
+    { "Diamond axe", ITEM_DIAMOND, 3, ITEM_STICKS, 2, ITEM_DIAMOND_AXE, 1, RECIPE_STANDARD }, { "Diamond pickaxe", ITEM_DIAMOND, 3, ITEM_STICKS, 2, ITEM_DIAMOND_PICKAXE, 1, RECIPE_STANDARD }, 
     { "Steak", ITEM_RAW_BEEF, 1, ITEM_COAL, 1, ITEM_STEAK, 1, RECIPE_COOK_STEAK }
 };
 
@@ -72,16 +59,21 @@ static std::string normalizeInput(const std::string& input) {
     std::string choice;
 
     for (char character : input) {
-        if (choice.empty() && isWhitespace(character)) continue;
+        if (choice.empty() && isWhitespace(character)) {
+            continue;
+        }
+
         if (character >= 'A' && character <= 'Z') {
             character += 'a' - 'A';
         }
+
         choice += character;
     }
 
     while (!choice.empty() && isWhitespace(choice.back())) {
         choice.pop_back();
     }
+
     return choice;
 }
 
@@ -139,18 +131,33 @@ static const char* itemName(InventoryItem item) {
 }
 
 static bool parseNumber(const std::string& text, int& number) {
-    if (text.empty()) return false;
+    if (text.empty()) {
+        return false;
+    }
+
     number = 0;
 
     for (char character : text) {
-        if (character < '0' || character > '9') return false;
+        if (character < '0' || character > '9') {
+            return false;
+        }
+
         number = number * 10 + (character - '0');
-        if (number > 10000) return false;
+        if (number > 10000) {
+            return false;
+        }
     }
+
     return true;
 }
 
 GameText::GameText() : fightText(player) {}
+
+void GameText::savePlayerState(WorldSave& world) const {
+    world.health = player.getCurrentHealth();
+    world.itemCounts = player.getInventory().getItemCounts();
+    world.equippedItems = player.getInventory().getEquippedItems();
+}
 
 void GameText::gatherSupplies() {
     const GatherResult result = resources.gather(player.getInventory());
@@ -186,9 +193,12 @@ void GameText::craftItems() {
 
             if (recipe.kind == RECIPE_COOK_STEAK) {
                 int cookable = player.getInventory().getItemCount(ITEM_RAW_BEEF);
-                if (cookable > 8) cookable = 8;
+                if (cookable > 8) {
+                    cookable = 8;
+                }
 
                 std::cout << cookable << " raw beef and 1 coal";
+
                 if (cookable > 0 && player.getInventory().getItemCount(ITEM_COAL) > 0 && player.getInventory().canAddItem(ITEM_STEAK, cookable)) {
                     std::cout << " (all materials collected. Input \"" << i + 1 << "\" to choose how many to cook.)";
                 } else {
@@ -196,24 +206,30 @@ void GameText::craftItems() {
                 }
             } else {
                 std::cout << recipe.materialAmount << ' ' << itemName(recipe.material);
+
                 if (recipe.secondAmount > 0) {
                     std::cout << " and " << recipe.secondAmount << ' ' << itemName(recipe.secondMaterial);
                 }
 
                 if (player.getInventory().canCraft(recipe.material, recipe.materialAmount, recipe.secondMaterial, recipe.secondAmount, recipe.result, recipe.resultAmount)) {
                     std::cout << " (all materials collected. Input \"" << i + 1 << "\" to confirm the crafting choice.)";
-                } else if (player.getInventory().getItemCount(recipe.result) > 0) {
+                } else if (
+                    player.getInventory().getItemCount(recipe.result) > 0) {
                     std::cout << " (already owned)";
                 } else {
                     std::cout << " (not enough materials)";
                 }
             }
+
             std::cout << '\n';
         }
 
         std::cout << "Crafting choice: ";
         std::string input;
-        if (!std::getline(std::cin, input)) return;
+
+        if (!std::getline(std::cin, input)) {
+            return;
+        }
 
         input = normalizeInput(input);
         if (input.empty()) {
@@ -236,7 +252,9 @@ void GameText::craftItems() {
 
         if (recipe.kind == RECIPE_COOK_STEAK) {
             int maximum = player.getInventory().getItemCount(ITEM_RAW_BEEF);
-            if (maximum > 8) maximum = 8;
+            if (maximum > 8) {
+                maximum = 8;
+            }
 
             if (player.getInventory().getItemCount(ITEM_COAL) < 1 || maximum < 1 || player.getInventory().getRemainingSpace(ITEM_STEAK) < maximum) {
                 std::cout << "Not enough raw beef or coal to cook steak.\n";
@@ -244,11 +262,15 @@ void GameText::craftItems() {
             }
 
             std::cout << "How many raw beef would you like to cook (1-" << maximum << ")? ";
+
             std::string amountInput;
-            if (!std::getline(std::cin, amountInput)) return;
+            if (!std::getline(std::cin, amountInput)) {
+                return;
+            }
 
             amountInput = normalizeInput(amountInput);
             int amount = 0;
+
             if (!parseNumber(amountInput, amount) || amount < 1 || amount > maximum) {
                 std::cout << "Invalid choice. Please try again.\n";
                 continue;
@@ -277,12 +299,16 @@ void GameText::lookInInventory() {
 
         int displayedItems = 0;
         int itemNumbers[sizeof(inventoryItems) / sizeof(inventoryItems[0])];
+
         const int inventoryItemCount = static_cast<int>(sizeof(inventoryItems) / sizeof(inventoryItems[0]));
 
         for (int i = 0; i < inventoryItemCount; ++i) {
             const InventoryItem item = inventoryItems[i];
             const int count = player.getInventory().getItemCount(item);
-            if (count == 0) continue;
+
+            if (count == 0) {
+                continue;
+            }
 
             ++displayedItems;
             itemNumbers[displayedItems - 1] = i;
@@ -292,6 +318,7 @@ void GameText::lookInInventory() {
                 std::cout << count << ' ' << itemName(item);
             } else {
                 std::cout << itemName(item);
+
                 if (player.getInventory().isEquipped(item)) {
                     std::cout << " (equipped)";
                 } else {
@@ -304,6 +331,7 @@ void GameText::lookInInventory() {
             } else if (item <= ITEM_DIAMOND) {
                 std::cout << " (Drop?)";
             }
+
             std::cout << '\n';
         }
 
@@ -311,9 +339,11 @@ void GameText::lookInInventory() {
         std::cout << "Inventory choice (enter a number and, when needed, " << "equip, eat, or drop): ";
 
         std::string input;
-        if (!std::getline(std::cin, input)) return;
-        input = normalizeInput(input);
+        if (!std::getline(std::cin, input)) {
+            return;
+        }
 
+        input = normalizeInput(input);
         if (input.empty()) {
             std::cout << "No answer was received. " << "Enter an inventory choice.\n";
             continue;
@@ -330,6 +360,7 @@ void GameText::lookInInventory() {
         }
 
         parser >> action;
+
         if ((parser >> extra) || choice < 0 || choice > displayedItems) {
             std::cout << "Invalid choice. Please try again.\n";
             continue;
@@ -340,6 +371,7 @@ void GameText::lookInInventory() {
                 std::cout << "Invalid choice. Please try again.\n";
                 continue;
             }
+
             clearConsole();
             return;
         }
@@ -381,7 +413,14 @@ void GameText::lookInInventory() {
     }
 }
 
-bool GameText::gameRun(int difficulty) {
+bool GameText::gameRun(WorldSave& world) {
+    if (!player.restoreState(world.health, world.itemCounts, world.equippedItems)) {
+        std::cerr << "Could not restore the selected world.\n";
+        return false;
+    }
+
+    const int difficulty = world.difficulty;
+
 #ifdef _WIN32
     Sleep(3000);
     std::system("cls");
@@ -409,14 +448,19 @@ bool GameText::gameRun(int difficulty) {
     };
 
     std::string input;
+
     while (true) {
         std::cout << "What would you like to do?\n";
+
         for (const GameAction& action : actions) {
             std::cout << action.number << ". " << action.description << '\n';
         }
 
         std::cout << "Choice: ";
-        if (!std::getline(std::cin, input)) return false;
+        if (!std::getline(std::cin, input)) {
+            savePlayerState(world);
+            return false;
+        }
 
         const std::string choice = normalizeInput(input);
         if (choice.empty()) {
@@ -426,6 +470,7 @@ bool GameText::gameRun(int difficulty) {
 
         int selectedAction = 0;
         int wordIndex = 0;
+
         for (const GameAction& action : actions) {
             if (choice == std::to_string(action.number) || choice == numberWords[wordIndex]) {
                 selectedAction = action.number;
@@ -441,14 +486,20 @@ bool GameText::gameRun(int difficulty) {
 
         if (selectedAction == 1) {
             gatherSupplies();
-            if (fightText.trySurpriseFight(difficulty)) return true;
+
+            if (fightText.trySurpriseFight(difficulty)) {
+                return true;
+            }
         } else if (selectedAction == 2) {
             craftItems();
         } else if (selectedAction == 3) {
             lookInInventory();
         } else if (selectedAction == 4) {
-            if (fightText.findMobs(difficulty)) return true;
+            if (fightText.findMobs(difficulty)) {
+                return true;
+            }
         } else if (selectedAction == 5) {
+            savePlayerState(world);
             return false;
         }
     }
