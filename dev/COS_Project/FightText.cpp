@@ -1,8 +1,12 @@
 #include "FightText.h"
+#include <chrono>
 #include <cstdlib>
+#include <iomanip>
 #include <iostream>
 #include <random>
+#include <sstream>
 #include <string>
+#include <thread>
 #include <vector>
 
 struct CombatMob {
@@ -10,6 +14,12 @@ struct CombatMob {
     double health;
     MobArmor armor;
 };
+
+static std::string formatCombatNumber(double value) {
+    std::ostringstream formatted;
+    formatted << std::fixed << std::setprecision(2) << value;
+    return formatted.str();
+}
 
 static int combatRandom(int minimum, int maximum) {
     static std::random_device device;
@@ -169,7 +179,7 @@ bool FightText::fightMobs(int difficulty, int mobCount) {
 
     for (int i = 0; i < mobCount; ++i) {
         const MobType type = static_cast<MobType>(combatRandom(0, 3));
-        mobs.push_back({type, static_cast<double>(hostileMobs.getHealth(type)), hostileMobs.generateArmor(type, difficulty)});
+        mobs.push_back({ type, static_cast<double>(hostileMobs.getHealth(type)), hostileMobs.generateArmor(type, difficulty) });
     }
 
     const Inventory& inventory = player.getInventory();
@@ -178,7 +188,7 @@ bool FightText::fightMobs(int difficulty, int mobCount) {
 
     clearConsole();
     std::cout << "A fight begins!\n\n";
-    std::cout << "Steve - Health: " << player.getCurrentHealth() << "/20, Attack damage: " << player.getBaseDamage();
+    std::cout << "Steve - Health: " << formatCombatNumber(player.getCurrentHealth()) << "/20, Attack damage: " << formatCombatNumber(player.getBaseDamage());
 
     if (wornArmor != ARMOR_NONE) {
         std::cout << ", Armor rating: " << armorRating;
@@ -186,7 +196,7 @@ bool FightText::fightMobs(int difficulty, int mobCount) {
     std::cout << '\n';
 
     for (int i = 0; i < static_cast<int>(mobs.size()); ++i) {
-        std::cout << i + 1 << ". " << mobName(mobs[i].type) << " - Health: " << mobs[i].health << ", Attack damage: " << hostileMobs.getAttackDamage(mobs[i].type, difficulty);
+        std::cout << i + 1 << ". " << mobName(mobs[i].type) << " - Health: " << formatCombatNumber(mobs[i].health) << ", Attack damage: " << formatCombatNumber(hostileMobs.getAttackDamage(mobs[i].type, difficulty));
 
         if (mobs[i].armor.material != ArmorMaterial::None) {
             std::cout << ", Armor rating: " << mobArmorRating(mobs[i].armor) << " (" << armorMaterialName(mobs[i].armor.material) << ')';
@@ -232,7 +242,7 @@ bool FightText::fightMobs(int difficulty, int mobCount) {
         }
 
         clearConsole();
-        std::cout << "Steve - Health: " << player.getCurrentHealth() << "/20";
+        std::cout << "Steve - Health: " << formatCombatNumber(player.getCurrentHealth()) << "/20";
         if (wornArmor != ARMOR_NONE) {
             std::cout << ", Armor rating: " << armorRating;
         }
@@ -241,7 +251,7 @@ bool FightText::fightMobs(int difficulty, int mobCount) {
         for (int i = 0; i < static_cast<int>(mobs.size()); ++i) {
             if (mobs[i].health <= 0.0) continue;
 
-            std::cout << i + 1 << ". " << mobName(mobs[i].type) << " - Health: " << mobs[i].health << "/" << hostileMobs.getHealth(mobs[i].type);
+            std::cout << i + 1 << ". " << mobName(mobs[i].type) << " - Health: " << formatCombatNumber(mobs[i].health) << "/" << formatCombatNumber(hostileMobs.getHealth(mobs[i].type));
 
             if (mobs[i].armor.material != ArmorMaterial::None) {
                 std::cout << ", Armor rating: " << mobArmorRating(mobs[i].armor);
@@ -354,7 +364,7 @@ bool FightText::fightMobs(int difficulty, int mobCount) {
             mobs[target].health -= attackDamage;
             if (mobs[target].health < 0.0) mobs[target].health = 0.0;
 
-            std::cout << "You dealt " << attackDamage << " damage to the " << mobName(mobs[target].type) << ".\n";
+            std::cout << "You dealt " << formatCombatNumber(attackDamage) << " damage to the " << mobName(mobs[target].type) << ".\n";
         } else if (input == "2") {
             Inventory& playerInventory = player.getInventory();
 
@@ -405,11 +415,12 @@ bool FightText::fightMobs(int difficulty, int mobCount) {
             const double receivedDamage = player.getDamageTaken(toPlayerDamageMob(mob.type), toDifficultyLevel(difficulty), armor);
 
             player.takeDamage(receivedDamage);
-            std::cout << mobName(mob.type) << " dealt " << receivedDamage << " damage.\n";
+            std::cout << mobName(mob.type) << " dealt " << formatCombatNumber(receivedDamage) << " damage.\n";
 
             if (player.getCurrentHealth() <= 0.0) {
                 if (difficulty == 3) {
-                    std::cout << "You were defeated on Hard mode.\n";
+                    std::cout << "You were defeated on Hard mode. The world will be deleted.\n" << std::flush;
+                    std::this_thread::sleep_for(std::chrono::seconds(4));
                     return true;
                 }
 
